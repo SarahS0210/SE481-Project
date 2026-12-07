@@ -1,0 +1,8 @@
+workflow-aggregator
+pipeline-stage-view
+git
+github
+junit
+credentials-binding
+email-ext
+timestamper
