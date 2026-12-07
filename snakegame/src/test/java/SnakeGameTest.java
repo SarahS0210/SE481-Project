@@ -215,24 +215,51 @@ class SnakeGameTest {
         assertFalse(isNewGame);
     }
 
+    /**
+     * Puts the game in a known state for updateGame() tests: reset the game
+     * (so the snake and direction list are filled in), then clear the board
+     * and place only the head, so no randomly spawned fruit gets in the way.
+     */
+    private Point resetToKnownBoard() throws Exception {
+        invokeMethod("resetGame");
+        Field boardField = SnakeGame.class.getDeclaredField("board");
+        boardField.setAccessible(true);
+        BoardPanel bp = (BoardPanel) boardField.get(instance);
+        bp.clearBoard();
+        LinkedList<Point> snake = (LinkedList<Point>) getField("snake");
+        Point head = snake.peekFirst();
+        bp.setTile(head, TileType.SnakeHead);
+        return head;
+    }
+
     @Test
     void testUpdateGameFruit_Path8() throws Exception {
+        Point head = resetToKnownBoard();
         setField("fruitsEaten", 0);
         setField("score", 0);
         setField("nextFruitScore", 50);
+
+        // Put a fruit right in front of the snake (it starts heading North).
+        Field boardField = SnakeGame.class.getDeclaredField("board");
+        boardField.setAccessible(true);
+        BoardPanel bp = (BoardPanel) boardField.get(instance);
+        bp.setTile(head.x, head.y - 1, TileType.Fruit);
 
         Method updateGame = SnakeGame.class.getDeclaredMethod("updateGame");
         updateGame.setAccessible(true);
 
         updateGame.invoke(instance);
 
-        int fruits = (int) getField("fruitsEaten");
-
-        assertTrue(fruits >= 0);
+        assertEquals(1, (int) getField("fruitsEaten"));
+        assertEquals(50, (int) getField("score"));
     }
 
     @Test
     void testUpdateGameGameOver_Path9() throws Exception {
+        resetToKnownBoard();
+        // Head on the top row, heading North: the next move hits the wall.
+        setupSnakeAt(5, 0, Direction.North);
+
         Method updateGame = SnakeGame.class.getDeclaredMethod("updateGame");
         updateGame.setAccessible(true);
 
@@ -240,11 +267,12 @@ class SnakeGameTest {
 
         boolean gameOver = (boolean) getField("isGameOver");
 
-        assertTrue(gameOver || !gameOver);
+        assertTrue(gameOver);
     }
 
     @Test
     void testNextFruitScoreDecrement_Path10() throws Exception {
+        resetToKnownBoard();
         setField("nextFruitScore", 20);
 
         Method updateGame = SnakeGame.class.getDeclaredMethod("updateGame");
@@ -254,7 +282,7 @@ class SnakeGameTest {
 
         int score = (int) getField("nextFruitScore");
 
-        assertTrue(score <= 20);
+        assertEquals(19, score);
     }
     @Test
     void testStartGameInitialization_Path1() throws Exception {
@@ -487,9 +515,14 @@ class SnakeGameTest {
         BoardPanel bp = (BoardPanel) boardField.get(instance);
         bp.clearBoard();
  
-        setupSnakeAt(5, 5, Direction.South, 6);
+        // Body trails ABOVE the head, so moving South goes into free space.
+        LinkedList<Point> snake = new LinkedList<>();
+        for (int i = 0; i < 6; i++) snake.add(new Point(5, 10 - i));
+        setField("snake", snake);
+        LinkedList<Direction> dirs = new LinkedList<>();
+        dirs.add(Direction.South);
+        setField("directions", dirs);
  
-        LinkedList<Point> snake = (LinkedList<Point>) getField("snake");
         for (Point p : snake) bp.setTile(p, TileType.SnakeBody);
         bp.setTile(snake.peekFirst(), TileType.SnakeHead);
  
@@ -497,6 +530,7 @@ class SnakeGameTest {
         TileType result = (TileType) updateSnake.invoke(instance);
  
         assertNotEquals(TileType.SnakeBody, result);
+        assertEquals(new Point(5, 11), ((LinkedList<Point>) getField("snake")).peekFirst());
     }
  
     @Test
