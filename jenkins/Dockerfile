@@ -1,8 +1,3 @@
-# Jenkins CI server for the Snake Remake case study.
-# Adds what the pipeline needs on top of the official image:
-#   docker CLI (build/push images through the host's Docker),
-#   Xvfb + X libraries (run the Swing GUI tests with no monitor),
-#   and the Jenkins plugins used by the Jenkinsfile.
 FROM jenkins/jenkins:lts-jdk17
 
 USER root
