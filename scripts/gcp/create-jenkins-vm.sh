@@ -1,9 +1,4 @@
 #!/bin/bash
-# Creates the Jenkins CI server on Google Cloud (run it in Cloud Shell from the repo root):
-#   bash scripts/gcp/create-jenkins-vm.sh
-# Makes: a static external IP, a firewall rule for port 8080, and an e2-medium Ubuntu 24.04 VM
-# whose startup script installs Docker and starts Jenkins (jenkins/docker-compose.yml) by itself.
-# Optional settings: ZONE (default us-west1-b, Oregon), BRANCH (repo branch to run, default main).
 set -euo pipefail
 
 PROJECT="$(gcloud config get-value project 2>/dev/null)"
