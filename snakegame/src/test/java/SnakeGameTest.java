@@ -1,4 +1,4 @@
-package edu.se481;
+
 
 import java.lang.reflect.*;
 import java.awt.event.*;
@@ -6,6 +6,12 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import edu.se481.Direction;
+import edu.se481.SnakeGame;
+import edu.se481.BoardPanel;
+import edu.se481.TileType;
+import edu.se481.Clock;
 
 import java.awt.Point;
 import java.awt.Robot;
