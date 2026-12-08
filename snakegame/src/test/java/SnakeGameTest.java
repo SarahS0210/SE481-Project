@@ -52,6 +52,17 @@ class SnakeGameTest {
         instance.dispose();
     }
 
+    /**
+     * Sends a key press straight to the game window's key listener. A real
+     * java.awt.Robot key press goes to whichever window has keyboard focus,
+     * which on macOS is usually the terminal, not the test's game window.
+     */
+    private void pressKey(int keyCode) {
+        long now = System.currentTimeMillis();
+        instance.dispatchEvent(new KeyEvent(instance, KeyEvent.KEY_PRESSED, now, 0, keyCode, KeyEvent.CHAR_UNDEFINED));
+        instance.dispatchEvent(new KeyEvent(instance, KeyEvent.KEY_RELEASED, now, 0, keyCode, KeyEvent.CHAR_UNDEFINED));
+    }
+
     private Object getField(String fieldName) throws Exception {
         Field field = SnakeGame.class.getDeclaredField(fieldName);
         field.setAccessible(true);
@@ -103,8 +114,7 @@ class SnakeGameTest {
         LinkedList<Direction> dirs = (LinkedList<Direction>) getField("directions");
         int sizeBefore = dirs.size();
 
-        robot.keyPress(KeyEvent.VK_W);
-        robot.keyRelease(KeyEvent.VK_W);
+        pressKey(KeyEvent.VK_W);
 
         Thread.sleep(100);
 
@@ -119,8 +129,7 @@ class SnakeGameTest {
         LinkedList<Direction> dirs = (LinkedList<Direction>) getField("directions");
         int sizeBefore = dirs.size();
 
-        robot.keyPress(KeyEvent.VK_W);
-        robot.keyRelease(KeyEvent.VK_W);
+        pressKey(KeyEvent.VK_W);
 
         Thread.sleep(100);
 
@@ -135,8 +144,7 @@ class SnakeGameTest {
         LinkedList<Direction> dirs = (LinkedList<Direction>) getField("directions");
         int sizeBefore = dirs.size();
 
-        robot.keyPress(KeyEvent.VK_W);
-        robot.keyRelease(KeyEvent.VK_W);
+        pressKey(KeyEvent.VK_W);
 
         Thread.sleep(100);
 
@@ -157,8 +165,7 @@ class SnakeGameTest {
 
         int sizeBefore = dirs.size();
 
-        robot.keyPress(KeyEvent.VK_W);
-        robot.keyRelease(KeyEvent.VK_W);
+        pressKey(KeyEvent.VK_W);
 
         Thread.sleep(100);
 
@@ -177,8 +184,7 @@ class SnakeGameTest {
 
         int sizeBefore = dirs.size();
 
-        robot.keyPress(KeyEvent.VK_S);
-        robot.keyRelease(KeyEvent.VK_S);
+        pressKey(KeyEvent.VK_S);
 
         Thread.sleep(100);
 
@@ -191,8 +197,7 @@ class SnakeGameTest {
 
         boolean before = (boolean) getField("isPaused");
 
-        robot.keyPress(KeyEvent.VK_P);
-        robot.keyRelease(KeyEvent.VK_P);
+        pressKey(KeyEvent.VK_P);
 
         Thread.sleep(100);
 

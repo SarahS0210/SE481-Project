@@ -99,6 +99,11 @@ public class SnakeGame extends JFrame {
 	 * The number of points that the next fruit will award us.
 	 */
 	private int nextFruitScore;
+
+	/**
+	 * Saves the best score between runs (uses the Gson library).
+	 */
+	private HighScoreStore highScores;
 	
 	/**
 	 * Creates a new SnakeGame instance. Creates a new window,
@@ -109,6 +114,11 @@ public class SnakeGame extends JFrame {
 		setLayout(new BorderLayout());
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 		setResizable(false);
+
+		/*
+		 * Load the saved high score before the panels are drawn.
+		 */
+		this.highScores = new HighScoreStore();
 				
 		/*
 		 * Initialize the game's panels and add them to the window.
@@ -323,6 +333,7 @@ public class SnakeGame extends JFrame {
 		} else if(collision == TileType.SnakeBody) {
 			isGameOver = true;
 			logicTimer.setPaused(true);
+			highScores.submit(score, fruitsEaten);
 		} else if(nextFruitScore > 10) {
 			nextFruitScore--;
 		}
@@ -545,6 +556,14 @@ public class SnakeGame extends JFrame {
 	 * Gets the next fruit score.
 	 * @return The next fruit score.
 	 */
+	/**
+	 * Gets the best score saved so far.
+	 * @return The high score.
+	 */
+	public int getHighScore() {
+		return Math.max(highScores.getHighScore(), score);
+	}
+	
 	public int getNextFruitScore() {
 		return nextFruitScore;
 	}
