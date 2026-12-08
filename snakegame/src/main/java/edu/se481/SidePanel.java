@@ -54,7 +54,7 @@ public class SidePanel extends JPanel {
 	
 	private static final int STATISTICS_OFFSET = 150;
 	
-	private static final int CONTROLS_OFFSET = 320;
+	private static final int CONTROLS_OFFSET = -320;
 	
 	private static final int MESSAGE_STRIDE = 30;
 	
