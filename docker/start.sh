@@ -1,8 +1,4 @@
 #!/bin/sh
-# Starts the Snake game inside the container.
-#   Default:      virtual screen + noVNC, play at http://localhost:6080
-#   MODE=x11:     draw on the host's X server instead (Linux, with DISPLAY
-#                 and /tmp/.X11-unix passed in), no browser needed.
 set -e
 JAR=/app/snake-game.jar
 
