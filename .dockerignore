@@ -1,0 +1,4 @@
+# Only the built jar and the start script go into the image.
+*
+!snakegame/target/snakegame.jar
+!docker/start.sh
